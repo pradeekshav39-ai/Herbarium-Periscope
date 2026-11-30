@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Herbarium Periscope</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-wrapper">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+                <span class="brand-icon">🌿</span>
+
+                <div>
+                    <h1>Herbarium Periscope</h1>
+                    <p>G0787 • Botanical Glass Conservatory</p>
+                </div>
+            </div>
+
+            <button id="soundBtn" class="sound-btn">
+                🔊 Sound ON
+            </button>
+
+        </header>
+
+
+        <!-- HUD -->
+        <section class="hud">
+
+            <div class="hud-card">
+                <span>LEVEL</span>
+                <strong id="levelText">1 / 5</strong>
+            </div>
+
+            <div class="hud-card">
+                <span>SCORE</span>
+                <strong id="scoreText">0</strong>
+            </div>
+
+            <div class="hud-card">
+                <span>LIVES</span>
+                <strong id="livesText">3 ❤️</strong>
+            </div>
+
+            <div class="hud-card timer-card">
+                <span>TIME</span>
+                <strong id="timeText">35</strong>
+            </div>
+
+        </section>
+
+
+        <!-- OBJECTIVE -->
+        <section class="objective-panel">
+
+            <div>
+                <span class="small-label">CURRENT OBJECTIVE</span>
+
+                <p id="objectiveText">
+                    Align the periscope with the glowing flower.
+                </p>
+            </div>
+
+            <div id="statusText" class="status normal">
+                READY
+            </div>
+
+        </section>
+
+
+        <!-- GAME -->
+        <main class="game-area">
+
+            <canvas
+                id="gameCanvas"
+                width="900"
+                height="500">
+            </canvas>
+
+
+            <!-- LEVEL INTRO -->
+            <div id="levelIntro" class="overlay">
+
+                <div class="overlay-card">
+
+                    <div id="introIcon" class="big-icon">
+                        🌸
+                    </div>
+
+                    <h2 id="introTitle">
+                        Level 1
+                    </h2>
+
+                    <p id="introDescription">
+                        Align the periscope with the glowing target.
+                    </p>
+
+                    <div class="control-info">
+
+                        <h3>HOW TO PLAY</h3>
+
+                        <p>
+                            🖱️ Use the buttons or keyboard controls.
+                        </p>
+
+                        <p>
+                            ⬅️ ➡️ Move left / right
+                        </p>
+
+                        <p>
+                            ⬆️ ⬇️ Move forward / backward
+                        </p>
+
+                    </div>
+
+                    <button
+                        id="startLevelBtn"
+                        class="main-btn">
+                        START LEVEL
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULT -->
+            <div id="resultOverlay"
+                 class="overlay hidden">
+
+                <div class="overlay-card">
+
+                    <div id="resultIcon"
+                         class="big-icon">
+                        🎉
+                    </div>
+
+                    <h2 id="resultTitle">
+                        Level Complete!
+                    </h2>
+
+                    <p id="resultMessage">
+                        Great job!
+                    </p>
+
+                    <div class="result-stats">
+
+                        <div>
+                            <span>Score</span>
+                            <strong id="resultScore">
+                                0
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Lives</span>
+                            <strong id="resultLives">
+                                3
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Time</span>
+                            <strong id="resultTime">
+                                0
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <button
+                        id="nextLevelBtn"
+                        class="main-btn">
+                        NEXT LEVEL →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- CONTROL PANEL -->
+        <section class="control-panel">
+
+            <div class="control-title">
+                <span>PERISCOPE CONTROLS</span>
+
+                <span id="controlHint">
+                    Use keyboard or buttons
+                </span>
+            </div>
+
+
+            <div class="controls">
+
+                <button
+                    id="leftBtn"
+                    class="control-btn">
+                    <span>⬅️</span>
+                    <small>LEFT</small>
+                </button>
+
+                <button
+                    id="forwardBtn"
+                    class="control-btn">
+                    <span>⬆️</span>
+                    <small>FORWARD</small>
+                </button>
+
+                <button
+                    id="backBtn"
+                    class="control-btn">
+                    <span>⬇️</span>
+                    <small>BACKWARD</small>
+                </button>
+
+                <button
+                    id="rightBtn"
+                    class="control-btn">
+                    <span>➡️</span>
+                    <small>RIGHT</small>
+                </button>
+
+            </div>
+
+
+            <div class="keyboard-info">
+
+                <span>
+                    Keyboard:
+                    <b>W A S D</b>
+                    /
+                    <b>Arrow Keys</b>
+                </span>
+
+                <button
+                    id="restartBtn"
+                    class="restart-btn">
+                    ↻ RESTART
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURE BAR -->
+        <section class="feature-bar">
+
+            <div>
+                <span>💎</span>
+                <p>Crystal Stability</p>
+            </div>
+
+            <div>
+                <span>⚡</span>
+                <p>Beam Warning</p>
+            </div>
+
+            <div>
+                <span>🌿</span>
+                <p>Spore Drift</p>
+            </div>
+
+            <div>
+                <span>✨</span>
+                <p>Movement Trail</p>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
