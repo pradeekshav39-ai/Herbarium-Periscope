@@ -281,6 +281,42 @@ button:focus-visible {
     min-height: 35px;
   }
 
+/* Final interface improvements */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.game-card,
+.collection,
+.intro {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.primary-btn {
+  transition: all 0.25s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(169, 213, 138, 0.2);
+}
+
+.flower-item.unlocked {
+  background: rgba(169, 213, 138, 0.12);
+  color: var(--cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
   .intro-art {
     font-size: 45px;
   }
