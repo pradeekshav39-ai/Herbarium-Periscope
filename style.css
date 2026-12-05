@@ -258,3 +258,30 @@ button:focus-visible {
 .intro {
   animation: fadeIn 0.9s ease both;
 }
+
+.mobile-controls button {
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 42px;
+  min-height: 42px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mobile-controls button:active {
+  background: var(--green);
+  color: #10251b;
+  transform: scale(0.92);
+}
+
+@media (max-width: 420px) {
+  .mobile-controls button {
+    min-width: 35px;
+    min-height: 35px;
+  }
+
+  .intro-art {
+    font-size: 45px;
+  }
+}
