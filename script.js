@@ -373,8 +373,18 @@ function endGame(won) {
   running = false;
   cancelAnimationFrame(animationId);
 
-  const best = Math.max(score, Number(localStorage.getItem(bestKey) || 0));
-  localStorage.setItem(bestKey, best);
+  
+const previousBest = Number(localStorage.getItem(bestKey) || 0);
+const best = Math.max(score, previousBest);
+
+localStorage.setItem(bestKey, String(best));
+
+const bestScoreElement = document.getElementById("bestScore");
+
+if (bestScoreElement) {
+  bestScoreElement.textContent = best;
+}
+
 
   showOverlay(
     won ? "Botanical Master!" : "Adventure Over",
