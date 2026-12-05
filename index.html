@@ -1,289 +1,103 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Herbarium Periscope</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251b">
+  <meta name="description" content="Explore a magical botanical world and collect rare flowers.">
+  <title>Herbarium Periscope | Botanical Adventure</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="game-wrapper">
-
-        <!-- HEADER -->
-        <header class="topbar">
-
-            <div class="brand">
-                <span class="brand-icon">🌿</span>
-
-                <div>
-                    <h1>Herbarium Periscope</h1>
-                    <p>G0787 • Botanical Glass Conservatory</p>
-                </div>
-            </div>
-
-            <button id="soundBtn" class="sound-btn">
-                🔊 Sound ON
-            </button>
-
-        </header>
-
-
-        <!-- HUD -->
-        <section class="hud">
-
-            <div class="hud-card">
-                <span>LEVEL</span>
-                <strong id="levelText">1 / 5</strong>
-            </div>
-
-            <div class="hud-card">
-                <span>SCORE</span>
-                <strong id="scoreText">0</strong>
-            </div>
-
-            <div class="hud-card">
-                <span>LIVES</span>
-                <strong id="livesText">3 ❤️</strong>
-            </div>
-
-            <div class="hud-card timer-card">
-                <span>TIME</span>
-                <strong id="timeText">35</strong>
-            </div>
-
-        </section>
-
-
-        <!-- OBJECTIVE -->
-        <section class="objective-panel">
-
-            <div>
-                <span class="small-label">CURRENT OBJECTIVE</span>
-
-                <p id="objectiveText">
-                    Align the periscope with the glowing flower.
-                </p>
-            </div>
-
-            <div id="statusText" class="status normal">
-                READY
-            </div>
-
-        </section>
-
-
-        <!-- GAME -->
-        <main class="game-area">
-
-            <canvas
-                id="gameCanvas"
-                width="900"
-                height="500">
-            </canvas>
-
-
-            <!-- LEVEL INTRO -->
-            <div id="levelIntro" class="overlay">
-
-                <div class="overlay-card">
-
-                    <div id="introIcon" class="big-icon">
-                        🌸
-                    </div>
-
-                    <h2 id="introTitle">
-                        Level 1
-                    </h2>
-
-                    <p id="introDescription">
-                        Align the periscope with the glowing target.
-                    </p>
-
-                    <div class="control-info">
-
-                        <h3>HOW TO PLAY</h3>
-
-                        <p>
-                            🖱️ Use the buttons or keyboard controls.
-                        </p>
-
-                        <p>
-                            ⬅️ ➡️ Move left / right
-                        </p>
-
-                        <p>
-                            ⬆️ ⬇️ Move forward / backward
-                        </p>
-
-                    </div>
-
-                    <button
-                        id="startLevelBtn"
-                        class="main-btn">
-                        START LEVEL
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- RESULT -->
-            <div id="resultOverlay"
-                 class="overlay hidden">
-
-                <div class="overlay-card">
-
-                    <div id="resultIcon"
-                         class="big-icon">
-                        🎉
-                    </div>
-
-                    <h2 id="resultTitle">
-                        Level Complete!
-                    </h2>
-
-                    <p id="resultMessage">
-                        Great job!
-                    </p>
-
-                    <div class="result-stats">
-
-                        <div>
-                            <span>Score</span>
-                            <strong id="resultScore">
-                                0
-                            </strong>
-                        </div>
-
-                        <div>
-                            <span>Lives</span>
-                            <strong id="resultLives">
-                                3
-                            </strong>
-                        </div>
-
-                        <div>
-                            <span>Time</span>
-                            <strong id="resultTime">
-                                0
-                            </strong>
-                        </div>
-
-                    </div>
-
-                    <button
-                        id="nextLevelBtn"
-                        class="main-btn">
-                        NEXT LEVEL →
-                    </button>
-
-                </div>
-
-            </div>
-
-        </main>
-
-
-        <!-- CONTROL PANEL -->
-        <section class="control-panel">
-
-            <div class="control-title">
-                <span>PERISCOPE CONTROLS</span>
-
-                <span id="controlHint">
-                    Use keyboard or buttons
-                </span>
-            </div>
-
-
-            <div class="controls">
-
-                <button
-                    id="leftBtn"
-                    class="control-btn">
-                    <span>⬅️</span>
-                    <small>LEFT</small>
-                </button>
-
-                <button
-                    id="forwardBtn"
-                    class="control-btn">
-                    <span>⬆️</span>
-                    <small>FORWARD</small>
-                </button>
-
-                <button
-                    id="backBtn"
-                    class="control-btn">
-                    <span>⬇️</span>
-                    <small>BACKWARD</small>
-                </button>
-
-                <button
-                    id="rightBtn"
-                    class="control-btn">
-                    <span>➡️</span>
-                    <small>RIGHT</small>
-                </button>
-
-            </div>
-
-
-            <div class="keyboard-info">
-
-                <span>
-                    Keyboard:
-                    <b>W A S D</b>
-                    /
-                    <b>Arrow Keys</b>
-                </span>
-
-                <button
-                    id="restartBtn"
-                    class="restart-btn">
-                    ↻ RESTART
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- FEATURE BAR -->
-        <section class="feature-bar">
-
-            <div>
-                <span>💎</span>
-                <p>Crystal Stability</p>
-            </div>
-
-            <div>
-                <span>⚡</span>
-                <p>Beam Warning</p>
-            </div>
-
-            <div>
-                <span>🌿</span>
-                <p>Spore Drift</p>
-            </div>
-
-            <div>
-                <span>✨</span>
-                <p>Movement Trail</p>
-            </div>
-
-        </section>
-
-    </div>
-
-    <script src="script.js"></script>
-
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">🌿</span>
+        <div>
+          <h1>HERBARIUM <span>PERISCOPE</span></h1>
+          <p>Explore. Discover. Collect.</p>
+        </div>
+      </div>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">🔊</button>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">BOTANICAL ADVENTURE</p>
+        <h2>Discover the hidden<br><span>world of nature.</span></h2>
+        <p class="intro-text">Explore the forest, collect rare flowers and complete your botanical collection.</p>
+      </div>
+      <div class="intro-art">🌺</div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+      <div class="stat"><small>LEVEL</small><strong id="level">1 / 5</strong></div>
+      <div class="stat"><small>TIME</small><strong id="timer">60</strong></div>
+      <div class="stat"><small>LIVES</small><strong id="lives">❤️❤️❤️</strong></div>
+    </section>
+
+    <section class="game-card">
+      <div class="game-heading">
+        <div>
+          <h3 id="levelTitle">The Green Beginning</h3>
+          <p id="gameMessage">Collect all flowers to continue.</p>
+        </div>
+        <button id="pauseBtn" class="secondary-btn">Ⅱ Pause</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="900" height="500"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-content">
+            <div id="overlayIcon" class="overlay-icon">🌿</div>
+            <h2 id="overlayTitle">Welcome, Explorer!</h2>
+            <p id="overlayText">Enter the botanical world and discover hidden flowers.</p>
+            <button id="startBtn" class="primary-btn">Start Adventure →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <div>
+          <p class="control-title">HOW TO PLAY</p>
+          <p class="control-info">Use arrow keys or WASD to move. Collect flowers and avoid thorns.</p>
+        </div>
+        <div class="mobile-controls">
+          <button data-dir="up">▲</button>
+          <div>
+            <button data-dir="left">◀</button>
+            <button data-dir="down">▼</button>
+            <button data-dir="right">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR DISCOVERIES</p>
+          <h2>Flower Collection</h2>
+        </div>
+        <span id="collectionCount">0 collected</span>
+      </div>
+      <div id="flowerList" class="flower-list">
+        <div class="flower-item">🌸 <span>Cherry Blossom</span></div>
+        <div class="flower-item">🌼 <span>Sunflower</span></div>
+        <div class="flower-item">🌷 <span>Tulip</span></div>
+        <div class="flower-item">🌺 <span>Hibiscus</span></div>
+        <div class="flower-item">🪻 <span>Lavender</span></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>HERBARIUM PERISCOPE © 2026</p>
+      <p>Made with 🌱 for nature lovers</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
 </body>
-
 </html>
