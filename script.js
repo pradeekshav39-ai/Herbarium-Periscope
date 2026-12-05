@@ -346,8 +346,16 @@ function endGame(won) {
 function gameLoop(timestamp) {
   if (!running || paused) return;
 
-  const dt = Math.min((timestamp - lastTime) / 1000, .04);
-  lastTime = timestamp;
+  
+const dt = Math.min((timestamp - lastTime) / 1000, .04);
+lastTime = timestamp;
+
+if (timeLeft <= 10) {
+  timerEl.style.color = "#ff7777";
+} else {
+  timerEl.style.color = "var(--green)";
+}
+
 
   movePlayer(dt);
   updateObstacles(dt);
