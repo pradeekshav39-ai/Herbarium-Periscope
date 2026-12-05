@@ -277,8 +277,16 @@ function movePlayer(dt) {
   player.x += dx * player.speed * dt;
   player.y += dy * player.speed * dt;
 
+ const previousX = player.x;
+const previousY = player.y;
+
+player.x = Math.max(25, Math.min(875, player.x));
+player.y = Math.max(25, Math.min(475, player.y));
+
+if (player.x !== previousX || player.y !== previousY) {
   player.x = Math.max(25, Math.min(875, player.x));
   player.y = Math.max(25, Math.min(475, player.y));
+}
 }
 
 function updateObstacles(dt) {
