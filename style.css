@@ -198,3 +198,27 @@ button:focus-visible {
   background: #a9d58a;
   color: #10251b;
 }
+.intro {
+  position: relative;
+  isolation: isolate;
+}
+
+.intro::after {
+  content: "🌿";
+  position: absolute;
+  right: 25%;
+  bottom: -20px;
+  font-size: 90px;
+  opacity: 0.12;
+  z-index: -1;
+  animation: botanicalFloat 5s ease-in-out infinite;
+}
+
+@keyframes botanicalFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
