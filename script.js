@@ -202,13 +202,25 @@ function playSound(frequency = 550) {
   }
 }
 
+
 function updateStats() {
   scoreEl.textContent = score;
   levelEl.textContent = `${level} / 5`;
   timerEl.textContent = timeLeft;
-  livesEl.textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
-  document.getElementById("levelTitle").textContent = levelNames[level - 1];
+  livesEl.textContent =
+    "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+
+  const bestScoreElement = document.getElementById("bestScore");
+
+  if (bestScoreElement) {
+    bestScoreElement.textContent =
+      localStorage.getItem(bestKey) || 0;
+  }
+
+  document.getElementById("levelTitle").textContent =
+    levelNames[level - 1];
 }
+
 
 function updateCollection() {
   document.getElementById("collectionCount").textContent =
