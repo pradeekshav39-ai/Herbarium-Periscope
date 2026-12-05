@@ -430,3 +430,26 @@ updateCollection();
 drawBackground();
 drawPlayer();
 
+
+document.addEventListener("keydown", e => {
+  const key = e.key.toLowerCase();
+
+  const allowedKeys = [
+    "arrowup", "arrowdown", "arrowleft", "arrowright",
+    "w", "a", "s", "d", "p", "escape"
+  ];
+
+  if (allowedKeys.includes(key)) {
+    e.preventDefault();
+  }
+
+  keys[key] = true;
+
+  if (!e.repeat && (key === "escape" || key === "p")) {
+    togglePause();
+  }
+});
+
+document.addEventListener("keyup", e => {
+  keys[e.key.toLowerCase()] = false;
+});
