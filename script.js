@@ -154,12 +154,22 @@ function drawCollectibles() {
   });
 }
 
+
 function drawObstacles() {
   obstacles.forEach(o => {
-    ctx.font = "30px serif";
+    ctx.save();
+
+    ctx.shadowColor = "rgba(255, 100, 90, 0.5)";
+    ctx.shadowBlur = 12;
+    ctx.font = "32px serif";
     ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
     ctx.fillText("🌵", o.x, o.y);
+
+    ctx.restore();
   });
+}
+
 }
 
 function drawScene() {
