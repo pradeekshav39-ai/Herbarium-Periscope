@@ -129,6 +129,14 @@ function drawPlayer() {
   ctx.fillRect(-5, -20, 10, 24);
   ctx.fillRect(-10, -13, 20, 7);
 
+  if (invincible > 0) {
+  ctx.strokeStyle = "#ffe18a";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(0, 0, 29, 0, Math.PI * 2);
+  ctx.stroke();
+}
+
   ctx.restore();
 }
 
