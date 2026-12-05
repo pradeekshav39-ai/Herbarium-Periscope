@@ -282,6 +282,10 @@ function checkCollisions() {
     if (distance < 35) {
       f.collected = true;
       score += 10;
+      if (score > 0 && score % 50 === 0) {
+  document.getElementById("gameMessage").textContent =
+    "Amazing! You reached a score milestone!";
+}
       document.getElementById("gameMessage").textContent =
   `You discovered ${flowers[f.type].name}!`;
       const flowerIndex = f.type;
