@@ -237,3 +237,24 @@ button:focus-visible {
   border-color: var(--green);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app {
+  animation: fadeIn 0.8s ease both;
+}
+
+.game-card,
+.collection,
+.intro {
+  animation: fadeIn 0.9s ease both;
+}
