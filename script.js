@@ -328,7 +328,10 @@ function checkLevelComplete() {
       endGame(true);
     } else {
       level++;
-      spawnCount = 5 + level;
+spawnCount = 5 + level;
+
+document.getElementById("gameMessage").textContent =
+  `Welcome to Level ${level}! Discover more flowers.`;
       document.getElementById("gameMessage").textContent =
         "Excellent! A new area awaits.";
       beginLevel();
